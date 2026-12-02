@@ -1,0 +1,349 @@
+
+.settings-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: var(--bg-primary, #f8fafc);
+  color: var(--text-primary, #1e293b);
+}
+
+.settings-header {
+  margin-bottom: 30px;
+}
+
+.settings-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.settings-header p {
+  color: var(--text-secondary, #64748b);
+  font-size: 14px;
+}
+
+.settings-content {
+  max-width: 850px;
+  padding: 25px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.settings-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 12px;
+}
+
+.settings-section-heading h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.settings-section-heading p {
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+}
+
+.password-card {
+  max-width: 550px;
+  padding: 22px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+}
+
+.password-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #059669;
+}
+
+.password-card-heading h3 {
+  color: var(--text-primary, #1e293b);
+  font-size: 17px;
+}
+
+.password-field {
+  margin-bottom: 20px;
+}
+
+.password-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  height: 45px;
+  padding: 0 45px 0 13px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: 8px;
+  outline: none;
+  background: var(--input-bg, #ffffff);
+  color: var(--text-primary, #1e293b);
+  font-size: 14px;
+}
+
+.password-input-wrapper input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  cursor: pointer;
+}
+
+.password-field small {
+  display: block;
+  margin-top: 7px;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+}
+
+.settings-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.settings-message.success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.settings-message.error {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.change-password-button {
+  width: 100%;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 8px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.change-password-button:hover {
+  background: #047857;
+}
+
+.change-password-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.settings-spinner {
+  animation: settings-spin 1s linear infinite;
+}
+
+@keyframes settings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 20px;
+  }
+
+  .settings-content {
+    padding: 17px;
+  }
+
+  .password-card {
+    padding: 15px;
+  }
+}
+
+/* ACCOUNT INFORMATION */
+
+.account-info-section {
+  margin-bottom: 25px;
+}
+
+.security-content {
+  margin-bottom: 25px;
+}
+
+.account-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.account-info-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--input-bg, #ffffff);
+}
+
+.account-info-item > svg {
+  flex-shrink: 0;
+  color: #059669;
+}
+
+.account-info-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.account-info-item span {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+}
+
+.account-info-item strong {
+  color: var(--text-primary, #1e293b);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.account-info-item .account-active-status {
+  color: #059669;
+}
+
+.account-loading {
+  color: var(--text-secondary, #64748b);
+  font-size: 14px;
+  padding: 15px 0;
+}
+
+@media (max-width: 600px) {
+  .account-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CENTER SETTINGS PAGE */
+
+.settings-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 24px;
+  box-sizing: border-box;
+}
+
+.settings-header {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 25px;
+}
+
+.settings-content {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 25px;
+  box-sizing: border-box;
+}
+
+/* Account Information */
+
+.account-info-section {
+  width: 100%;
+  margin: 0 auto 25px;
+}
+
+.account-info-grid {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Security Section */
+
+.security-content {
+  width: 100%;
+  margin: 0 auto 25px;
+}
+
+.password-card {
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Input Alignment */
+
+.password-input-wrapper,
+.password-input-wrapper input {
+  box-sizing: border-box;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 22px 14px;
+  }
+
+  .settings-header,
+  .settings-content {
+    width: 100%;
+  }
+
+  .settings-content {
+    padding: 18px;
+  }
+
+  .account-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .password-card {
+    padding: 16px;
+  }
+}

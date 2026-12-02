@@ -1,0 +1,536 @@
+
+.sgh-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8fafc;
+  color: #172033;
+}
+
+.sgh-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sgh-spinner {
+  animation: sgh-spin 1s linear infinite;
+  color: #6366f1;
+}
+
+@keyframes sgh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sgh-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+.sgh-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 28px;
+}
+
+.sgh-back-button:hover {
+  color: #4f46e5;
+}
+
+.sgh-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sgh-title-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #eef2ff;
+  color: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sgh-title-row h1 {
+  font-size: 28px;
+  font-weight: 750;
+  margin: 0 0 6px;
+}
+
+.sgh-title-row p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.sgh-stats {
+  max-width: 1200px;
+  margin: 0 auto 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.sgh-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.sgh-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sgh-stat-icon.purple {
+  color: #6366f1;
+  background: #eef2ff;
+}
+
+.sgh-stat-icon.green {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.sgh-stat-icon.blue {
+  color: #0284c7;
+  background: #e0f2fe;
+}
+
+.sgh-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.sgh-stat-card h2 {
+  margin: 5px 0 0;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.sgh-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 1px solid #e8edf5;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.sgh-content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.sgh-content-header h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.sgh-content-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.sgh-search {
+  width: 280px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #94a3b8;
+}
+
+.sgh-search:focus-within {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.sgh-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #172033;
+  font-size: 13px;
+}
+
+.sgh-error {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.sgh-error button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sgh-empty {
+  padding: 65px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.sgh-empty h3 {
+  margin: 15px 0 8px;
+  color: #172033;
+  font-size: 19px;
+}
+
+.sgh-empty p {
+  font-size: 14px;
+}
+
+.sgh-empty button {
+  margin-top: 15px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #4f46e5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sgh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sgh-report-card {
+  padding: 22px;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  transition: box-shadow 0.2s ease;
+}
+
+.sgh-report-card:hover {
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.sgh-report-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.sgh-role-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sgh-role-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.sgh-role-info h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sgh-level {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.sgh-match {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sgh-match strong {
+  color: #059669;
+  font-size: 24px;
+}
+
+.sgh-match span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.sgh-report-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+  padding: 17px;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.sgh-report-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sgh-report-info span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.sgh-report-info strong {
+  color: #172033;
+  font-size: 15px;
+}
+
+.sgh-progress-section {
+  margin-bottom: 18px;
+}
+
+.sgh-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sgh-progress-label strong {
+  color: #059669;
+}
+
+.sgh-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.sgh-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+
+.sgh-progress-count {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.sgh-details-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sgh-details-button:hover {
+  background: #f8faff;
+}
+
+.sgh-expanded {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e8edf5;
+}
+
+.sgh-detail-section {
+  margin-bottom: 24px;
+}
+
+.sgh-detail-section h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.sgh-detail-section p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sgh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sgh-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+}
+
+.sgh-tag.matched {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.sgh-tag.missing {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.sgh-recommendations {
+  padding-left: 20px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.sgh-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sgh-roadmap-item {
+  display: flex;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #e8edf5;
+  border-radius: 11px;
+}
+
+.sgh-roadmap-item.completed {
+  border-color: #a7f3d0;
+  background: #f0fdf4;
+}
+
+.sgh-week-icon {
+  color: #94a3b8;
+}
+
+.sgh-roadmap-item.completed .sgh-week-icon {
+  color: #059669;
+}
+
+.sgh-roadmap-item span {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.sgh-roadmap-item h5 {
+  margin: 5px 0;
+  color: #172033;
+  font-size: 14px;
+}
+
+.sgh-roadmap-item p {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 768px) {
+  .sgh-page {
+    padding: 20px 14px;
+  }
+
+  .sgh-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .sgh-content {
+    padding: 17px;
+  }
+
+  .sgh-content-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sgh-search {
+    width: 100%;
+  }
+
+  .sgh-report-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sgh-title-row h1 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sgh-report-top {
+    align-items: flex-start;
+  }
+
+  .sgh-report-card {
+    padding: 15px;
+  }
+
+  .sgh-match strong {
+    font-size: 20px;
+  }
+
+  .sgh-report-info {
+    gap: 18px;
+  }
+}

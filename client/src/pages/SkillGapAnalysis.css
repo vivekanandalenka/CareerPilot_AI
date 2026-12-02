@@ -1,0 +1,558 @@
+
+.skill-gap-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f7f8fc;
+  color: #20243a;
+}
+
+.skill-gap-header {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+}
+
+.skill-gap-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #6652d9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.skill-gap-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.skill-gap-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #eeeaff;
+  color: #7055df;
+}
+
+.skill-gap-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #7659df;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.skill-gap-heading h1 {
+  margin: 8px 0;
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.skill-gap-heading p,
+.skill-gap-result-heading p {
+  color: #777d91;
+  font-size: 14px;
+}
+
+.skill-gap-form {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #ececf3;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(30, 35, 80, 0.04);
+}
+
+.skill-gap-form-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: #7055df;
+}
+
+.skill-gap-form-title h2 {
+  margin: 0 0 5px;
+  color: #24283d;
+  font-size: 19px;
+}
+
+.skill-gap-form-title p {
+  margin: 0;
+  color: #85899a;
+  font-size: 13px;
+}
+
+.skill-gap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.skill-gap-field label {
+  color: #30344a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.skill-gap-field input,
+.skill-gap-field select,
+.skill-gap-field textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #e1e3ed;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #30344a;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.skill-gap-field input:focus,
+.skill-gap-field select:focus,
+.skill-gap-field textarea:focus {
+  border-color: #8065e8;
+  box-shadow: 0 0 0 3px rgba(128, 101, 232, 0.1);
+}
+
+.skill-gap-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.skill-gap-field small {
+  color: #9296a5;
+  font-size: 12px;
+}
+
+.skill-gap-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #fff0f0;
+  color: #d74747;
+  font-size: 13px;
+}
+
+.skill-gap-analyze-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #7055df;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.skill-gap-analyze-button:hover:not(:disabled) {
+  background: #5d43c9;
+  transform: translateY(-1px);
+}
+
+.skill-gap-analyze-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.skill-gap-spinner {
+  animation: skill-gap-spin 1s linear infinite;
+}
+
+@keyframes skill-gap-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skill-gap-results {
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.skill-gap-result-heading {
+  margin-bottom: 20px;
+}
+
+.skill-gap-result-heading h2 {
+  margin: 9px 0;
+  font-size: 25px;
+}
+
+.skill-gap-score-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid #ececf3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.skill-gap-score {
+  min-width: 115px;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 8px solid #e7e1ff;
+  border-radius: 50%;
+  color: #7055df;
+}
+
+.skill-gap-score strong {
+  font-size: 27px;
+}
+
+.skill-gap-score span {
+  color: #85899a;
+  font-size: 11px;
+}
+
+.skill-gap-score-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.skill-gap-score-card p {
+  margin: 0;
+  color: #777d91;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.skill-gap-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill-gap-result-card {
+  padding: 24px;
+  border: 1px solid #ececf3;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.skill-gap-result-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: #34364d;
+  font-size: 16px;
+}
+
+.skill-gap-result-card h3 svg {
+  color: #7055df;
+}
+
+.skill-gap-result-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.skill-gap-result-card li {
+  padding: 5px 0;
+  color: #74798d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.skill-gap-result-card > p {
+  color: #85899a;
+  font-size: 13px;
+}
+
+.skill-gap-roadmap {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid #ececf3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.skill-gap-roadmap > h2 {
+  margin: 0 0 23px;
+  font-size: 20px;
+}
+
+.skill-gap-roadmap-item {
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eeeeF4;
+}
+
+.skill-gap-roadmap-item:last-child {
+  border-bottom: none;
+}
+
+.skill-gap-roadmap-item > span {
+  min-width: 75px;
+  height: fit-content;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eeeaff;
+  color: #7055df;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.skill-gap-roadmap-item h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.skill-gap-roadmap-item p {
+  margin: 0 0 8px;
+  color: #777d91;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.skill-gap-roadmap-item small {
+  color: #7055df;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .skill-gap-page {
+    padding: 20px 14px;
+  }
+
+  .skill-gap-heading h1 {
+    font-size: 25px;
+  }
+
+  .skill-gap-form {
+    padding: 20px;
+  }
+
+  .skill-gap-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-gap-score-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .skill-gap-roadmap {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .skill-gap-heading {
+    align-items: flex-start;
+  }
+
+  .skill-gap-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .skill-gap-roadmap-item {
+    gap: 10px;
+  }
+}
+.skill-gap-results {
+  scroll-margin-top: 30px;
+}
+/* Learning Roadmap Progress */
+
+.skill-gap-roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.skill-gap-roadmap-header p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.skill-gap-progress-count {
+  background: #ecfdf5;
+  color: #059669;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skill-gap-progress-section {
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.skill-gap-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.skill-gap-progress-info strong {
+  color: #059669;
+  font-size: 17px;
+}
+
+.skill-gap-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skill-gap-progress-fill {
+  height: 100%;
+  background: #10b981;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.skill-gap-roadmap-item.completed {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.skill-gap-roadmap-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-gap-complete-button {
+  margin-top: 15px;
+  padding: 9px 15px;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  background: white;
+  color: #059669;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.skill-gap-complete-button:hover {
+  background: #ecfdf5;
+}
+
+.skill-gap-complete-button.completed {
+  background: #10b981;
+  color: white;
+}
+
+.skill-gap-complete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .skill-gap-roadmap-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .skill-gap-complete-button {
+    width: 100%;
+  }
+}
+
+
+.skill-gap-heading-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-gap-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.skill-gap-title-row h1 {
+  margin: 0;
+}
+
+.skill-gap-title-row p {
+  margin-top: 7px;
+}
+
+.skill-gap-history-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #4f46e5;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-gap-history-button:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .skill-gap-title-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+/* Spacing between Manage Skills and Mark as Completed */
+
+.skill-gap-roadmap-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-gap-complete-button {
+  margin-top: 5px;
+}
