@@ -2615,3 +2615,35 @@ button {
     text-align: center;
   }
 }
+
+/* Fix password show/hide button alignment */
+
+.auth-input {
+  position: relative;
+}
+
+.auth-input .password-toggle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-input .password-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.auth-input .password-toggle:hover {
+  color: var(--primary);
+}

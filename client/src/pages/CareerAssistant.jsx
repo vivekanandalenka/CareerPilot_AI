@@ -1,10 +1,11 @@
-
 import { useEffect, useRef, useState } from "react";
+
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import {
   ArrowUp,
   Bot,
-  BriefcaseBusiness,
   MessageSquare,
   Plus,
   Trash2,
@@ -115,7 +116,6 @@ function CareerAssistant() {
       );
 
       setActiveChatId(response.data.chatId);
-
       setMessages(response.data.messages || []);
 
       await fetchChats();
@@ -179,141 +179,139 @@ function CareerAssistant() {
     <div className="career-assistant-page">
 
       {/* Sidebar */}
-{/* Sidebar */}
-{sidebarOpen && (
-  <>
-    <button
-      className="career-chat-sidebar-overlay"
-      onClick={() => setSidebarOpen(false)}
-      aria-label="Close sidebar"
-    />
+      {sidebarOpen && (
+        <>
+          <button
+            className="career-chat-sidebar-overlay"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+          />
 
-    <aside className="career-chat-sidebar open">
-      <div className="career-chat-sidebar-header">
-        <div className="career-chat-brand">
-          <div className="career-chat-brand-icon">
-            <Sparkles size={21} />
-          </div>
+          <aside className="career-chat-sidebar open">
+            <div className="career-chat-sidebar-header">
+              <div className="career-chat-brand">
+                <div className="career-chat-brand-icon">
+                  <Sparkles size={21} />
+                </div>
 
-          <span>CareerPilot AI</span>
-        </div>
-
-        <button
-          className="career-chat-sidebar-toggle"
-          onClick={() => setSidebarOpen(false)}
-          title="Collapse sidebar"
-          aria-label="Collapse sidebar"
-        >
-          <PanelLeftClose size={19} />
-        </button>
-      </div>
-
-      <button
-        className="career-chat-new-button"
-        onClick={handleNewChat}
-      >
-        <Plus size={19} />
-        New Chat
-      </button>
-
-      <div className="career-chat-history">
-        <h4>RECENT CONVERSATIONS</h4>
-
-        {loading ? (
-          <div className="career-chat-history-loading">
-            <LoaderCircle size={19} className="career-chat-spinner" />
-            Loading chats...
-          </div>
-        ) : chats.length === 0 ? (
-          <div className="career-chat-history-empty">
-            <MessageSquare size={23} />
-            <p>No conversations yet</p>
-          </div>
-        ) : (
-          chats.map((chat) => (
-            <div
-              key={chat._id}
-              className={`career-chat-history-item ${
-                activeChatId === chat._id ? "active" : ""
-              }`}
-            >
-              <button
-                className="career-chat-history-open"
-                onClick={() => handleOpenChat(chat._id)}
-              >
-                <MessageSquare size={16} />
-
-                <span>
-                  <strong>{chat.title}</strong>
-                  <small>{formatDate(chat.updatedAt)}</small>
-                </span>
-              </button>
+                <span>CareerPilot AI</span>
+              </div>
 
               <button
-                className="career-chat-delete"
-                onClick={() => handleDeleteChat(chat._id)}
-                disabled={deletingId === chat._id}
-                title="Delete conversation"
+                className="career-chat-sidebar-toggle"
+                onClick={() => setSidebarOpen(false)}
+                title="Collapse sidebar"
+                aria-label="Collapse sidebar"
               >
-                {deletingId === chat._id ? (
-                  <LoaderCircle
-                    size={16}
-                    className="career-chat-spinner"
-                  />
-                ) : (
-                  <Trash2 size={16} />
-                )}
+                <PanelLeftClose size={19} />
               </button>
             </div>
-          ))
-        )}
-      </div>
 
-      <div className="career-chat-sidebar-footer">
-        <Sparkles size={16} />
-        Your AI-powered career companion
-      </div>
-    </aside>
-  </>
-)}
+            <button
+              className="career-chat-new-button"
+              onClick={handleNewChat}
+            >
+              <Plus size={19} />
+              New Chat
+            </button>
+
+            <div className="career-chat-history">
+              <h4>RECENT CONVERSATIONS</h4>
+
+              {loading ? (
+                <div className="career-chat-history-loading">
+                  <LoaderCircle
+                    size={19}
+                    className="career-chat-spinner"
+                  />
+                  Loading chats...
+                </div>
+              ) : chats.length === 0 ? (
+                <div className="career-chat-history-empty">
+                  <MessageSquare size={23} />
+                  <p>No conversations yet</p>
+                </div>
+              ) : (
+                chats.map((chat) => (
+                  <div
+                    key={chat._id}
+                    className={`career-chat-history-item ${
+                      activeChatId === chat._id ? "active" : ""
+                    }`}
+                  >
+                    <button
+                      className="career-chat-history-open"
+                      onClick={() => handleOpenChat(chat._id)}
+                    >
+                      <MessageSquare size={16} />
+
+                      <span>
+                        <strong>{chat.title}</strong>
+                        <small>{formatDate(chat.updatedAt)}</small>
+                      </span>
+                    </button>
+
+                    <button
+                      className="career-chat-delete"
+                      onClick={() => handleDeleteChat(chat._id)}
+                      disabled={deletingId === chat._id}
+                      title="Delete conversation"
+                    >
+                      {deletingId === chat._id ? (
+                        <LoaderCircle
+                          size={16}
+                          className="career-chat-spinner"
+                        />
+                      ) : (
+                        <Trash2 size={16} />
+                      )}
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="career-chat-sidebar-footer">
+              <Sparkles size={16} />
+              Your AI-powered career companion
+            </div>
+          </aside>
+        </>
+      )}
 
       {/* Main Chat Area */}
       <main className="career-chat-main">
 
-      {/* Chat Header */}
-<header className="career-chat-header">
+        {/* Chat Header */}
+        <header className="career-chat-header">
+          {!sidebarOpen && (
+            <button
+              className="career-chat-open-sidebar"
+              onClick={() => setSidebarOpen(true)}
+              title="Expand sidebar"
+              aria-label="Expand sidebar"
+            >
+              <PanelLeftOpen size={20} />
+            </button>
+          )}
 
-  {!sidebarOpen && (
-    <button
-      className="career-chat-open-sidebar"
-      onClick={() => setSidebarOpen(true)}
-      title="Expand sidebar"
-      aria-label="Expand sidebar"
-    >
-      <PanelLeftOpen size={20} />
-    </button>
-  )}
+          <div className="career-chat-header-icon">
+            <Bot size={22} />
+          </div>
 
-  <div className="career-chat-header-icon">
-    <Bot size={22} />
-  </div>
-
-  <div className="career-chat-header-info">
-    <h2>AI Career Assistant</h2>
-    <p>
-      <span className="career-chat-online-dot"></span>
-      Your personal career guide
-    </p>
-  </div>
-
-</header>
+          <div className="career-chat-header-info">
+            <h2>AI Career Assistant</h2>
+            <p>
+              <span className="career-chat-online-dot"></span>
+              Your personal career guide
+            </p>
+          </div>
+        </header>
 
         {/* Messages */}
         <div className="career-chat-messages">
-
           {messages.length === 0 ? (
             <div className="career-chat-welcome">
-
               <div className="career-chat-welcome-icon">
                 <Sparkles size={34} />
               </div>
@@ -326,7 +324,6 @@ function CareerAssistant() {
               </p>
 
               <div className="career-chat-suggestions">
-
                 {suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
@@ -337,45 +334,48 @@ function CareerAssistant() {
                     {suggestion}
                   </button>
                 ))}
-
               </div>
-
             </div>
           ) : (
             <div className="career-chat-message-list">
+              {messages.map((message, index) => {
+                const isUser = message.role === "user";
 
-              {messages.map((message, index) => (
-                <div
-                  key={message._id || index}
-                  className={`career-chat-message ${
-                    message.role === "user" ? "user" : "assistant"
-                  }`}
-                >
+                return (
+                  <div
+                    key={message._id || index}
+                    className={`career-chat-message ${
+                      isUser ? "user" : "assistant"
+                    }`}
+                  >
+                    <div className="career-chat-avatar">
+                      {isUser ? (
+                        <User size={18} />
+                      ) : (
+                        <Bot size={19} />
+                      )}
+                    </div>
 
-                  <div className="career-chat-avatar">
-                    {message.role === "user" ? (
-                      <User size={18} />
-                    ) : (
-                      <Bot size={19} />
-                    )}
+                    <div className="career-chat-message-content">
+                      <span>
+                        {isUser ? "You" : "CareerPilot AI"}
+                      </span>
+
+                      <div className="career-chat-bubble">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {message.content || ""}
+                        </ReactMarkdown>
+                      </div>
+                    </div>
                   </div>
+                );
+              })}
 
-                  <div className="career-chat-message-content">
-                    <span>
-                      {message.role === "user"
-                        ? "You"
-                        : "CareerPilot AI"}
-                    </span>
-
-                    <p>{message.content}</p>
-                  </div>
-
-                </div>
-              ))}
-
+              {/* AI Typing Indicator */}
               {sending && (
                 <div className="career-chat-message assistant">
-
                   <div className="career-chat-avatar">
                     <Bot size={19} />
                   </div>
@@ -383,7 +383,7 @@ function CareerAssistant() {
                   <div className="career-chat-message-content">
                     <span>CareerPilot AI</span>
 
-                    <div className="career-chat-typing">
+                    <div className="career-chat-bubble career-chat-typing">
                       <LoaderCircle
                         size={17}
                         className="career-chat-spinner"
@@ -391,15 +391,12 @@ function CareerAssistant() {
                       Thinking...
                     </div>
                   </div>
-
                 </div>
               )}
 
               <div ref={messagesEndRef} />
-
             </div>
           )}
-
         </div>
 
         {/* Error */}
@@ -411,18 +408,13 @@ function CareerAssistant() {
 
         {/* Message Input */}
         <div className="career-chat-input-area">
-
           <div className="career-chat-input-box">
-
             <textarea
               ref={textareaRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  !e.shiftKey
-                ) {
+                if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
                   handleSendMessage();
                 }
@@ -448,18 +440,14 @@ function CareerAssistant() {
                 <ArrowUp size={20} />
               )}
             </button>
-
           </div>
 
           <p>
             CareerPilot AI can make mistakes. Verify important career
             information before making decisions.
           </p>
-
         </div>
-
       </main>
-
     </div>
   );
 }
