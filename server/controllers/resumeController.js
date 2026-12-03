@@ -1,5 +1,4 @@
 
-import fs from "fs/promises";
 import pdf from "pdf-parse/lib/pdf-parse.js";
 
 import Resume from "../models/Resume.js";
@@ -7,8 +6,6 @@ import analyzeResume from "../services/groqService.js";
 import createNotification from "../services/notificationService.js";
 
 export const uploadAndAnalyzeResume = async (req, res) => {
-  let filePath;
-
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -17,10 +14,8 @@ export const uploadAndAnalyzeResume = async (req, res) => {
       });
     }
 
-    filePath = req.file.path;
-
-    // Extract PDF text
-    const pdfBuffer = await fs.readFile(filePath);
+    // Read PDF directly from memory buffer
+    const pdfBuffer = req.file.buffer;
     const pdfData = await pdf(pdfBuffer);
 
     const extractedText = pdfData.text.trim();
@@ -87,11 +82,6 @@ export const uploadAndAnalyzeResume = async (req, res) => {
       success: false,
       message: "Resume analysis failed. Please try again."
     });
-
-  } finally {
-    if (filePath) {
-      await fs.unlink(filePath).catch(() => {});
-    }
   }
 };
 
