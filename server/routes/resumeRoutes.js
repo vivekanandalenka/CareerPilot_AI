@@ -1,8 +1,7 @@
-
 import express from "express";
 
 import protect from "../middleware/authMiddleware.js";
-import upload from "../middleware/uploadMiddleware.js";
+import resumeUpload from "../middleware/resumeUploadMiddleware.js";
 
 import {
   uploadAndAnalyzeResume,
@@ -16,7 +15,7 @@ router.use(protect);
 
 router.post(
   "/analyze",
-  upload.single("resume"),
+  resumeUpload.single("resume"),
   uploadAndAnalyzeResume
 );
 
