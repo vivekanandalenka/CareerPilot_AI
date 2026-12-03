@@ -1,7 +1,7 @@
-
 import express from "express";
 
 import protect from "../middleware/authMiddleware.js";
+import profileUpload from "../middleware/profileUploadMiddleware.js";
 
 import {
   getProfile,
@@ -16,7 +16,11 @@ router.use(protect);
 // Get current user's profile
 router.get("/", getProfile);
 
-// Update current user's profile
-router.put("/update", updateProfile);
+// Update profile with optional image upload
+router.put(
+  "/update",
+  profileUpload.single("profileImage"),
+  updateProfile
+);
 
 export default router;

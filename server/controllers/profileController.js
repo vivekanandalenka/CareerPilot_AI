@@ -1,5 +1,27 @@
 
 import User from "../models/User.js";
+import cloudinary from "../config/cloudinary.js";
+
+// Upload image buffer to Cloudinary
+const uploadProfileImage = (fileBuffer) => {
+  return new Promise((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: "careerpilot/profile-images",
+        resource_type: "image"
+      },
+      (error, result) => {
+        if (error) {
+          return reject(error);
+        }
+
+        resolve(result);
+      }
+    );
+
+    uploadStream.end(fileBuffer);
+  });
+};
 
 // Get logged-in user's profile
 export const getProfile = async (req, res) => {
@@ -41,7 +63,6 @@ export const updateProfile = async (req, res) => {
       linkedin,
       github,
       portfolio,
-      profileImage,
       preferredJobType,
       preferredWorkMode
     } = req.body;
@@ -55,6 +76,7 @@ export const updateProfile = async (req, res) => {
       });
     }
 
+    // Validate and update name
     if (name !== undefined) {
       if (
         typeof name !== "string" ||
@@ -70,6 +92,7 @@ export const updateProfile = async (req, res) => {
       user.name = name.trim();
     }
 
+    // Update other profile fields
     const profileFields = {
       phone,
       headline,
@@ -79,8 +102,7 @@ export const updateProfile = async (req, res) => {
       experience,
       linkedin,
       github,
-      portfolio,
-      profileImage
+      portfolio
     };
 
     for (const [field, value] of Object.entries(profileFields)) {
@@ -93,6 +115,22 @@ export const updateProfile = async (req, res) => {
         }
 
         user[field] = value.trim();
+      }
+    }
+
+    // Upload selected desktop image to Cloudinary
+    if (req.file) {
+      try {
+        const uploadResult = await uploadProfileImage(req.file.buffer);
+
+        user.profileImage = uploadResult.secure_url;
+      } catch (uploadError) {
+        console.error("Cloudinary upload error:", uploadError);
+
+        return res.status(400).json({
+          success: false,
+          message: "Unable to upload profile image. Please try again."
+        });
       }
     }
 

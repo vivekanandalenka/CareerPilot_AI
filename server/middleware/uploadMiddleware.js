@@ -1,41 +1,24 @@
-
 import multer from "multer";
-import path from "path";
-import fs from "fs";
 
-const uploadDirectory = path.join(process.cwd(), "uploads");
+// Store image temporarily in memory
+const storage = multer.memoryStorage();
 
-if (!fs.existsSync(uploadDirectory)) {
-  fs.mkdirSync(uploadDirectory, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadDirectory);
-  },
-
-  filename: (req, file, cb) => {
-    const uniqueName = `${Date.now()}-${Math.round(
-      Math.random() * 1e9
-    )}.pdf`;
-
-    cb(null, uniqueName);
-  }
-});
-
+// Allow JPG, JPEG, PNG and WEBP
 const fileFilter = (req, file, cb) => {
-  const isPdf =
-    file.mimetype === "application/pdf" &&
-    path.extname(file.originalname).toLowerCase() === ".pdf";
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
 
-  if (isPdf) {
+  if (allowedTypes.includes(file.mimetype)) {
     return cb(null, true);
   }
 
-  cb(new Error("Only PDF files are allowed"));
+  cb(new Error("Only JPG, JPEG, PNG and WEBP images are allowed."));
 };
 
-const upload = multer({
+const profileUpload = multer({
   storage,
   fileFilter,
   limits: {
@@ -44,4 +27,4 @@ const upload = multer({
   }
 });
 
-export default upload;
+export default profileUpload;

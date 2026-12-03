@@ -49,6 +49,8 @@ function Profile() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [profileImageFile, setProfileImageFile] = useState(null);
+const [previewUrl, setPreviewUrl] = useState("");
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -97,34 +99,87 @@ function Profile() {
     setMessage("");
     setError("");
   };
+  const handleImageChange = (e) => {
+  const file = e.target.files[0];
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  if (!file) return;
 
-    setSaving(true);
-    setMessage("");
-    setError("");
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
 
-    try {
-      const {
-        email,
-        ...profileData
-      } = formData;
+  if (!allowedTypes.includes(file.type)) {
+    setError("Only JPG, JPEG, PNG and WEBP images are allowed.");
+    e.target.value = "";
+    return;
+  }
 
-      await API.put("/profile/update", profileData);
+  if (file.size > 5 * 1024 * 1024) {
+    setError("Image size must be less than 5 MB.");
+    e.target.value = "";
+    return;
+  }
 
-      await checkAuth();
+  setProfileImageFile(file);
+  setPreviewUrl(URL.createObjectURL(file));
 
-      setMessage("Profile updated successfully!");
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Failed to update your profile."
-      );
-    } finally {
-      setSaving(false);
+  setMessage("");
+  setError("");
+};
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setSaving(true);
+  setMessage("");
+  setError("");
+
+  try {
+    const {
+      email,
+      profileImage,
+      ...profileData
+    } = formData;
+
+    const uploadData = new FormData();
+
+    Object.entries(profileData).forEach(([key, value]) => {
+      uploadData.append(key, value);
+    });
+
+    if (profileImageFile) {
+      uploadData.append("profileImage", profileImageFile);
     }
-  };
+
+    const response = await API.put(
+      "/profile/update",
+      uploadData
+    );
+
+    if (response.data.user) {
+      setFormData((prev) => ({
+        ...prev,
+        profileImage: response.data.user.profileImage || ""
+      }));
+
+      setProfileImageFile(null);
+      setPreviewUrl("");
+    }
+
+    await checkAuth();
+
+    setMessage("Profile updated successfully!");
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      "Failed to update your profile."
+    );
+  } finally {
+    setSaving(false);
+  }
+};
 
   if (loading) {
     return (
@@ -147,8 +202,10 @@ function Profile() {
           Back to Dashboard
         </button>
 
+        {/* Profile Header */}
         <div className="profile-page-header">
-          <div>
+
+          <div className="profile-header-content">
             <span className="profile-eyebrow">
               ACCOUNT SETTINGS
             </span>
@@ -160,50 +217,28 @@ function Profile() {
             </p>
           </div>
 
-          <div className="profile-header-icon">
-            <User size={30} />
-          </div>
-        </div>
+          {/* Profile Summary on Right Side */}
+          <div className="profile-header-user-card">
 
-        {message && (
-          <div className="profile-alert profile-success">
-            <CheckCircle2 size={18} />
-            {message}
-          </div>
-        )}
-
-        {error && (
-          <div className="profile-alert profile-error">
-            <AlertCircle size={18} />
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-
-          {/* Profile Overview */}
-          <div className="profile-card profile-overview">
-
-            <div className="profile-avatar">
-              {formData.profileImage ? (
+            <div className="profile-header-avatar">
+            {previewUrl || formData.profileImage ? (
                 <img
-                  src={formData.profileImage}
+                 src={previewUrl || formData.profileImage}
                   alt="Profile"
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
                 />
               ) : (
-                <User size={42} />
+                <User size={34} />
               )}
-
-              <span className="profile-avatar-camera">
-                <Camera size={15} />
-              </span>
             </div>
 
-            <div className="profile-overview-info">
-              <h2>{formData.name || "Your Name"}</h2>
+            <div className="profile-header-user-info">
+
+              <h2>
+                {formData.name || "Your Name"}
+              </h2>
 
               <p>
                 {formData.headline || "Add your professional headline"}
@@ -213,8 +248,13 @@ function Profile() {
                 <Mail size={14} />
                 {formData.email || user?.email}
               </span>
+
             </div>
           </div>
+
+        </div>
+
+        <form onSubmit={handleSubmit}>
 
           {/* Personal Information */}
           <div className="profile-card">
@@ -278,16 +318,19 @@ function Profile() {
                 />
               </div>
 
-              <div className="profile-field profile-full-width">
-                <label>Profile Image URL</label>
-                <input
-                  type="url"
-                  name="profileImage"
-                  value={formData.profileImage}
-                  onChange={handleChange}
-                  placeholder="https://example.com/profile.jpg"
-                />
-              </div>
+           <div className="profile-field profile-full-width">
+  <label>Profile Photo</label>
+
+  <input
+    type="file"
+    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+    onChange={handleImageChange}
+  />
+
+  <small>
+    Choose JPG, JPEG, PNG or WEBP. Maximum size: 5 MB.
+  </small>
+</div>
 
             </div>
           </div>
@@ -315,7 +358,7 @@ function Profile() {
                   name="headline"
                   value={formData.headline}
                   onChange={handleChange}
-                  placeholder="e.g. Aspiring Full Stack Developer"
+                  placeholder="e.g. Full Stack Developer"
                   maxLength={120}
                 />
               </div>
@@ -474,6 +517,23 @@ function Profile() {
             </div>
           </div>
 
+
+{/* Profile Update Message */}
+{(message || error) && (
+  <div
+    className={`profile-alert ${
+      message ? "profile-success" : "profile-error"
+    }`}
+  >
+    {message ? (
+      <CheckCircle2 size={18} />
+    ) : (
+      <AlertCircle size={18} />
+    )}
+
+    {message || error}
+  </div>
+)}
           {/* Save Button */}
           <div className="profile-save-container">
             <button

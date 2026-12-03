@@ -32,11 +32,10 @@ import {
 import API from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 
 function App() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("careerpilot-theme") || "light"
-  );
+ const { theme, toggleTheme } = useTheme();
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -61,9 +60,10 @@ const [recentResumes, setRecentResumes] = useState([]);
 const [unreadCount, setUnreadCount] = useState(0);
 const [searchQuery, setSearchQuery] = useState("");
 const [searchOpen, setSearchOpen] = useState(false);
+const searchBoxRef = useRef(null);
 
 
-// Close dropdowns when clicking outside
+// Close dropdowns and mobile search when clicking outside
 useEffect(() => {
   const handleOutsideClick = (event) => {
     if (
@@ -79,6 +79,14 @@ useEffect(() => {
     ) {
       setInterviewHistoryOpen(false);
     }
+
+    // Close search when clicking outside
+    if (
+      searchBoxRef.current &&
+      !searchBoxRef.current.contains(event.target)
+    ) {
+      setSearchOpen(false);
+    }
   };
 
   document.addEventListener("pointerdown", handleOutsideClick);
@@ -89,10 +97,6 @@ useEffect(() => {
 }, []);
 
   // Theme management
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("careerpilot-theme", theme);
-  }, [theme]);
 
   // Backend connection check
   useEffect(() => {
@@ -166,11 +170,6 @@ useEffect(() => {
 
   fetchUnreadNotifications();
 }, []);
-
-useEffect(() => {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("careerpilot-theme", theme);
-}, [theme]);
 
 // Calculate dynamic interview statistics
 const completedInterviews = recentInterviews.filter(
@@ -325,11 +324,7 @@ const stats = [
   ];
 
   // Toggle light and dark theme
-  const toggleTheme = () => {
-    setTheme((previous) =>
-      previous === "light" ? "dark" : "light"
-    );
-  };
+  
 
   // Backend status CSS class
   const getStatusClass = (status) => {
@@ -339,7 +334,7 @@ const stats = [
   };
 
   return (
-    <div className="app-container">
+   <div className={`app-container ${sidebarOpen ? "mobile-sidebar-active" : ""}`}>
       {sidebarOpen && (
         <div
           className="sidebar-overlay"
@@ -580,8 +575,21 @@ const stats = [
 
           <div className="topbar-right">
 
-           <div className={`search-box ${searchOpen ? "search-active" : ""}`}>
-  <Search size={19} className="search-icon" />
+  
+<div
+  ref={searchBoxRef}
+  className={`search-box ${searchOpen ? "search-active" : ""}`}
+  onClick={() => {
+    if (window.innerWidth <= 520) {
+      setSearchOpen(true);
+    }
+  }}
+>
+  <Search
+    size={19}
+    className="search-icon"
+    onClick={() => setSearchOpen(true)}
+  />
 
   <input
     type="text"
@@ -623,7 +631,10 @@ const stats = [
           >
             <Search size={15} />
             <span>{item.name}</span>
-            <ArrowUpRight size={15} className="search-result-arrow" />
+            <ArrowUpRight
+              size={15}
+              className="search-result-arrow"
+            />
           </button>
         ))
       ) : (
@@ -636,6 +647,7 @@ const stats = [
     </div>
   )}
 </div>
+
 
             <button
               className="icon-button theme-button"
@@ -664,9 +676,23 @@ const stats = [
   )}
 </button>
 
-            <div className="topbar-account">
+  
+<div className="topbar-account">
   <div className="topbar-avatar">
-    {user?.name?.charAt(0)?.toUpperCase() || "U"}
+    {user?.profileImage ? (
+      <img
+        src={user.profileImage}
+        alt="Profile"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          borderRadius: "50%"
+        }}
+      />
+    ) : (
+      user?.name?.charAt(0)?.toUpperCase() || "U"
+    )}
   </div>
 
   <div className="account-tooltip">
@@ -674,6 +700,7 @@ const stats = [
     <p>{user?.email || "Career Explorer"}</p>
   </div>
 </div>
+
           </div>
         </header>
 

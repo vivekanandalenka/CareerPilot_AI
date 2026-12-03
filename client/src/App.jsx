@@ -32,6 +32,7 @@ import CareerAssistant from "./pages/CareerAssistant";
 import Notifications from "./pages/Notifications";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
+import { ThemeProvider } from "./context/ThemeContext";
 
 // Public Route
 const PublicRoute = ({ children }) => {
@@ -99,11 +100,14 @@ const AppRoutes = () => {
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }
 
 export default App;
+
